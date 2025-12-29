@@ -1,0 +1,11 @@
+{
+  "slug": "ligue-nationale-de-handball",
+  "label": "Ligue Nationale de Handball",
+  "template": "templates/ligue-nationale-de-handball-generated.pptx",
+  "primary_color": "#334b95",
+  "networks": ["instagram", "tiktok", "twitter", "facebook", "youtube"],
+  "top_posts": [],
+  "needs_posts_csv": false,
+  "next_steps_count": 3,
+  "needs_content_stats": false
+}

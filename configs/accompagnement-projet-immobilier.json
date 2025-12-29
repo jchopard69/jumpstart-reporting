@@ -1,0 +1,15 @@
+{
+  "label": "accompagnement projet immobilier",
+  "template": "templates/accompagnement-projet-immobilier-generated.pptx",
+  "networks": [
+    "instagram",
+    "linkedin"
+  ],
+  "needs_posts_csv": true,
+  "top_posts": [
+    "instagram",
+    "linkedin"
+  ],
+  "next_steps_count": 2,
+  "needs_content_stats": true
+}

@@ -1,0 +1,110 @@
+import pandas as pd
+from .io_utils import fmt_int
+
+def _find_col(df: pd.DataFrame, *names: str):
+    cols = {c.lower(): c for c in df.columns}
+    for n in names:
+        if n.lower() in cols:
+            return cols[n.lower()]
+    return None
+
+def compute_top_posts(posts_df: pd.DataFrame) -> dict:
+    """
+    Posts CSV is client-specific (already filtered to the client/month).
+    We detect top post per network using best available score:
+      - IG: views if exists else impressions
+      - LI: impressions
+      - FB/TikTok/Twitter/YT: impressions or views depending on available columns
+    Returns tags like top_ig.views, top_li.clicks, etc.
+    """
+    df = posts_df.copy()
+
+    network_col = _find_col(df, "network", "platform", "channel")
+    if not network_col:
+        return {}
+
+    views_col = _find_col(df, "views", "video views", "video_views", "view")
+    impressions_col = _find_col(df, "impressions", "impression")
+    interactions_col = _find_col(df, "engagement", "interactions")
+    comments_col = _find_col(df, "comments")
+    clicks_col = _find_col(df, "clicks", "link clicks", "link_clicks")
+    reactions_col = _find_col(df, "reactions", "likes")
+    reach_col = _find_col(df, "reach")
+
+    def pick(network_key: str, score_col: str | None):
+        sub = df[df[network_col].astype(str).str.lower().str.contains(network_key)]
+        if sub.empty:
+            return None
+        if score_col and score_col in sub.columns:
+            sub["_score"] = pd.to_numeric(sub[score_col], errors="coerce").fillna(0)
+        else:
+            sub["_score"] = 0
+        return sub.sort_values("_score", ascending=False).head(1)
+
+    def val(row, col):
+        if row is None or row.empty or col is None or col not in row.columns:
+            return "—"
+        v = pd.to_numeric(row.iloc[0][col], errors="coerce")
+        if pd.isna(v):
+            return "—"
+        return fmt_int(v)
+
+    out = {}
+
+    ig = pick("insta", views_col or impressions_col)
+    if ig is not None:
+        out.update({
+            "top_ig.views": val(ig, views_col),
+            "top_ig.impressions": val(ig, impressions_col),
+            "top_ig.interactions": val(ig, interactions_col),
+            "top_ig.comments": val(ig, comments_col),
+            "top_ig.reach": val(ig, reach_col),
+        })
+
+    li = pick("linkedin", impressions_col)
+    if li is not None:
+        out.update({
+            "top_li.impressions": val(li, impressions_col),
+            "top_li.interactions": val(li, interactions_col),
+            "top_li.reactions": val(li, reactions_col),
+            "top_li.clicks": val(li, clicks_col),
+        })
+
+    fb = pick("facebook", impressions_col or views_col)
+    if fb is not None:
+        out.update({
+            "top_fb.impressions": val(fb, impressions_col),
+            "top_fb.views": val(fb, views_col),
+            "top_fb.interactions": val(fb, interactions_col),
+            "top_fb.comments": val(fb, comments_col),
+            "top_fb.reach": val(fb, reach_col),
+        })
+
+    tt = pick("tiktok", views_col or impressions_col)
+    if tt is not None:
+        out.update({
+            "top_tt.views": val(tt, views_col),
+            "top_tt.impressions": val(tt, impressions_col),
+            "top_tt.interactions": val(tt, interactions_col),
+            "top_tt.comments": val(tt, comments_col),
+        })
+
+    tw = pick("twitter", impressions_col or views_col)
+    if tw is not None:
+        out.update({
+            "top_tw.impressions": val(tw, impressions_col),
+            "top_tw.views": val(tw, views_col),
+            "top_tw.interactions": val(tw, interactions_col),
+            "top_tw.comments": val(tw, comments_col),
+        })
+
+    yt = pick("youtube", views_col or impressions_col)
+    if yt is not None:
+        out.update({
+            "top_yt.views": val(yt, views_col),
+            "top_yt.impressions": val(yt, impressions_col),
+            "top_yt.interactions": val(yt, interactions_col),
+            "top_yt.comments": val(yt, comments_col),
+        })
+
+    return out

@@ -1,0 +1,10 @@
+{
+  "label": "Betclic Remontada Padel",
+  "template": "templates/betclic-remontada-padel.pptx",
+  "networks": ["instagram", "facebook", "tiktok"],
+  "needs_posts_csv": true,
+  "top_posts": ["instagram", "tiktok", "facebook"],
+  "next_steps_count": 3,
+  "needs_content_stats": false,
+  "needs_ads": true
+}

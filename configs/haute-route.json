@@ -1,0 +1,15 @@
+{
+  "label": "Haute Route",
+  "template": "templates/haute-route-generated.pptx",
+  "networks": [
+    "instagram",
+    "facebook"
+  ],
+  "needs_posts_csv": true,
+  "top_posts": [
+    "instagram",
+    "facebook"
+  ],
+  "next_steps_count": 3,
+  "needs_content_stats": false
+}

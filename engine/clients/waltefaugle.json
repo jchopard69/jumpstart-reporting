@@ -1,0 +1,17 @@
+{
+  "slug": "waltefaugle",
+  "label": "Waltefaugle",
+  "template": "templates/waltefaugle-generated.pptx",
+  "primary_color": "#306fb5",
+  "networks": ["instagram", "facebook", "linkedin"],
+  "top_posts": ["facebook", "linkedin"],
+  "needs_posts_csv": true,
+  "next_steps_count": 3,
+  "needs_content_stats": true,
+  "content_stats_first": true,
+  "manual_fields": [
+    {"key": "content.videos_text", "label": "Texte videos publiees", "type": "textarea"},
+    {"key": "content.pending_text", "label": "Texte tournages en attente", "type": "textarea"},
+    {"key": "content.days_used_text", "label": "Texte jours consommes", "type": "textarea"}
+  ]
+}

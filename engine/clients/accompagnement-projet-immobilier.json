@@ -1,0 +1,17 @@
+{
+  "slug": "accompagnement-projet-immobilier",
+  "label": "accompagnement projet immobilier",
+  "template": "templates/accompagnement-projet-immobilier-generated.pptx",
+  "primary_color": "#4faea6",
+  "networks": ["instagram", "linkedin"],
+  "top_posts": ["instagram", "linkedin"],
+  "needs_posts_csv": true,
+  "next_steps_count": 3,
+  "needs_content_stats": true,
+  "manual_fields": [
+    {"key": "content.videos_text", "label": "Texte videos publiees", "type": "textarea"},
+    {"key": "content.pending_text", "label": "Texte tournages en attente", "type": "textarea"},
+    {"key": "content.days_used_text", "label": "Texte jours consommes", "type": "textarea"},
+    {"key": "content.shoot_days_text", "label": "Texte jours de tournage", "type": "textarea"}
+  ]
+}

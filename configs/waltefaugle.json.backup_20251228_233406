@@ -1,0 +1,9 @@
+{
+  "label": "Waltefaugle",
+  "template": "templates/waltefaugle.pptx",
+  "networks": ["linkedin", "facebook"],
+  "needs_posts_csv": true,
+  "top_posts": ["linkedin", "facebook"],
+  "next_steps_count": 3,
+  "needs_content_stats": false
+}

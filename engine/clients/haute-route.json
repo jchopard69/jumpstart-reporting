@@ -1,0 +1,11 @@
+{
+  "slug": "haute-route",
+  "label": "Haute Route",
+  "template": "templates/haute-route-generated.pptx",
+  "primary_color": "#e49242",
+  "networks": ["instagram", "facebook"],
+  "top_posts": ["instagram", "facebook"],
+  "needs_posts_csv": true,
+  "next_steps_count": 3,
+  "needs_content_stats": false
+}

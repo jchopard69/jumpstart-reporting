@@ -1,0 +1,21 @@
+{
+  "slug": "betclic-remontada-padel",
+  "label": "Betclic Remontada Padel",
+  "template": "templates/betclic-remontada-padel-generated.pptx",
+  "primary_color": "#1b347e",
+  "networks": ["instagram", "facebook"],
+  "top_posts": [],
+  "needs_posts_csv": false,
+  "next_steps_count": 3,
+  "needs_content_stats": false,
+  "manual_fields": [
+    {"key": "ads.campaigns_count", "label": "Nombre de campagnes Ads", "type": "text"},
+    {"key": "ads.campaigns_text", "label": "Detail campagnes (multi-ligne)", "type": "textarea"},
+    {"key": "ads.spend", "label": "Depenses Ads", "type": "text"},
+    {"key": "ads.cpc", "label": "Cout moyen par clic", "type": "text"},
+    {"key": "ads.block_1_title", "label": "Ads bloc 1 - Titre", "type": "text"},
+    {"key": "ads.block_1_text", "label": "Ads bloc 1 - Texte", "type": "textarea"},
+    {"key": "ads.block_2_title", "label": "Ads bloc 2 - Titre", "type": "text"},
+    {"key": "ads.block_2_text", "label": "Ads bloc 2 - Texte", "type": "textarea"}
+  ]
+}
