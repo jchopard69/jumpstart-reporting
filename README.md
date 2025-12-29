@@ -45,3 +45,4 @@ docker run -p 8501:8501 -e TEAM_PASSWORD=\"mon_mot_de_passe_equipe\" jumpstart-r
 - Les CSV Vista Social contiennent les colonnes attendues (followers, impressions, interactions, posts, reach).
 - Les tags dans le PPTX correspondent aux tags generes par l'app.
 - Les images top posts sont nommees `TOP_POST_<RESEAU>_1`.
+# jumpstart-reporting
